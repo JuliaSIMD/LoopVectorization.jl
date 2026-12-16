@@ -310,12 +310,8 @@ end
 @inline Base.ndims(::Type{Product{A,B}}) where {A,B} = numdims(B)
 # This numdims nonsense is a hack to avoid type piracy in defining:
 @inline numdims(
-  ::Type{B}
-) where {
-  N,
-  S<:Base.Broadcast.AbstractArrayStyle{N},
-  B<:Base.Broadcast.Broadcasted{S}
-} = N
+  ::Type{<:Base.Broadcast.Broadcasted{<:Base.Broadcast.AbstractArrayStyle{N}}}
+) where {N} = N
 
 Base.Broadcast._broadcast_getindex_eltype(
   ::Product{A,B}
