@@ -2,7 +2,7 @@ using LoopVectorization, OffsetArrays
 using Test
 
 @testset "dot" begin
-  dotunroll = LoopVectorization.register_count() == 32 ? 8 : 4
+  dotunroll = LoopVectorization.DOUBLE_THROUGHPUT ? 8 : 4
   dotq = :(
     for i ∈ eachindex(a, b)
       s += a[i] * b[i]
